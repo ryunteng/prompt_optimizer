@@ -1,0 +1,445 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap');
+
+  :root {
+    --ink: #0A2A46;
+    --ink-deep: #071D33;
+    --line: #6FD1E0;
+    --line-dim: rgba(111, 209, 224, 0.35);
+    --paper: #EAF3F6;
+    --amber: #F2A93B;
+    --amber-dim: rgba(242, 169, 59, 0.18);
+    --red: #E8735C;
+  }
+
+  * { box-sizing: border-box; }
+
+  .po-root {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    background: var(--ink);
+    background-image:
+      linear-gradient(var(--line-dim) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--paper);
+    padding: 32px 20px;
+    min-height: 100%;
+    position: relative;
+  }
+
+  .po-frame {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    border: 1px solid var(--line-dim);
+    padding: 28px 28px 24px;
+    background: rgba(7, 29, 51, 0.35);
+  }
+
+  .po-frame::before, .po-frame::after,
+  .po-frame .tick-br, .po-frame .tick-bl {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--line);
+  }
+  .po-frame::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .po-frame::after { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .po-frame .tick-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+  .po-frame .tick-br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .po-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line-dim);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+  .po-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .po-title .num {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--line);
+    font-size: 12px;
+    margin-right: 8px;
+  }
+  .po-rev {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--line-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .po-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--line);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .po-label::before { content: ''; width: 8px; height: 1px; background: var(--line); display: inline-block; }
+
+  textarea.po-input {
+    width: 100%;
+    background: rgba(234, 243, 246, 0.04);
+    border: 1px solid var(--line-dim);
+    color: var(--paper);
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 15px;
+    padding: 14px;
+    resize: vertical;
+    min-height: 72px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  textarea.po-input:focus { border-color: var(--line); }
+  textarea.po-input::placeholder { color: rgba(234, 243, 246, 0.35); }
+
+  .po-row { margin-bottom: 18px; }
+
+  .po-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--line);
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .po-btn:hover:not(:disabled) { background: var(--line); color: var(--ink-deep); }
+  .po-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .po-btn.primary { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .po-btn.primary:hover:not(:disabled) { background: var(--amber); color: var(--ink-deep); }
+
+  .po-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--line-dim);
+    margin-top: 10px;
+    min-height: 14px;
+  }
+  .po-status.busy::after {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--amber);
+    margin-left: 6px;
+    animation: po-blink 1s infinite;
+  }
+  @keyframes po-blink { 50% { opacity: 0.2; } }
+
+  .po-clarify {
+    border-left: 2px solid var(--amber);
+    padding: 14px 16px;
+    background: var(--amber-dim);
+    margin-bottom: 18px;
+  }
+  .po-clarify p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+
+  .po-blueprint {
+    margin-top: 22px;
+    position: relative;
+  }
+  .po-field {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 4px 14px;
+    padding: 10px 0;
+    border-top: 1px dashed var(--line-dim);
+    align-items: start;
+  }
+  .po-field:first-child { border-top: none; }
+  .po-field .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--line);
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .po-field .val { font-size: 14px; line-height: 1.55; color: var(--paper); }
+  .po-field .val.mono { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--line); }
+
+  .po-diff-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--line-dim);
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-dim);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .po-result {
+    margin-top: 18px;
+    border: 1px solid var(--line-dim);
+    padding: 16px;
+    background: rgba(234, 243, 246, 0.03);
+    font-size: 14.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  .po-cache-hit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--amber);
+    background: var(--amber-dim);
+    padding: 3px 8px;
+    margin-left: 8px;
+  }
+
+  .po-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .po-log {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: var(--line-dim);
+  }
+  .po-log-row { display: flex; justify-content: space-between; padding: 2px 0; }
+</style>
+
+<div class="po-root">
+  <div class="po-frame">
+    <span class="tick-bl"></span><span class="tick-br"></span>
+    <div class="po-header">
+      <div class="po-title"><span class="num">FIG. 01</span>프롬프트 설계도 변환기</div>
+      <div class="po-rev">draft → spec · v0.1</div>
+    </div>
+
+    <div class="po-row">
+      <div class="po-label">원본 입력 (raw input)</div>
+      <textarea id="po-input" class="po-input" placeholder="예: 나 오늘 심심한데 뭐하지"></textarea>
+    </div>
+
+    <div class="po-actions">
+      <button id="po-run" class="po-btn primary">설계도로 변환</button>
+      <button id="po-reset" class="po-btn">초기화</button>
+    </div>
+    <div id="po-status" class="po-status"></div>
+
+    <div id="po-clarify-zone"></div>
+    <div id="po-blueprint-zone"></div>
+    <div id="po-result-zone"></div>
+    <div id="po-log-zone" class="po-log" style="display:none;">
+      <div class="po-label" style="margin-bottom:6px;">호출 로그</div>
+      <div id="po-log-rows"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = (sel) => document.querySelector(sel);
+  const input = $('#po-input');
+  const runBtn = $('#po-run');
+  const resetBtn = $('#po-reset');
+  const status = $('#po-status');
+  const clarifyZone = $('#po-clarify-zone');
+  const blueprintZone = $('#po-blueprint-zone');
+  const resultZone = $('#po-result-zone');
+  const logZone = $('#po-log-zone');
+  const logRows = $('#po-log-rows');
+
+  // In-memory cache only (no localStorage) — keyed by normalized raw input.
+  const cache = new Map();
+  let callCount = 0;
+
+  function setStatus(text, busy) {
+    status.textContent = text || '';
+    status.classList.toggle('busy', !!busy);
+  }
+
+  function logCall(label, cached) {
+    callCount += 1;
+    const row = document.createElement('div');
+    row.className = 'po-log-row';
+    row.innerHTML = `<span>#${String(callCount).padStart(2,'0')} ${label}</span><span>${cached ? 'CACHE HIT' : 'API CALL'}</span>`;
+    logZone.style.display = 'block';
+    logRows.prepend(row);
+  }
+
+  async function callClaude(systemPrompt, userText) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userText }]
+      })
+    });
+    if (!res.ok) throw new Error('API 오류: ' + res.status);
+    const data = await res.json();
+    const text = (data.content || []).map(b => b.text || '').join('\n').trim();
+    return text;
+  }
+
+  function parseJsonLoose(text) {
+    const cleaned = text.replace(/```json|```/g, '').trim();
+    return JSON.parse(cleaned);
+  }
+
+  const ANALYZE_SYSTEM = `당신은 사용자의 거친 질문을 분석하는 라우터입니다.
+다음 JSON 형식으로만, 다른 말 없이 응답하세요:
+
+{
+  "ambiguous": boolean,           // 답변 품질에 실질적으로 영향을 줄 만큼 정보가 부족하면 true
+  "clarifying_question": string,  // ambiguous가 true일 때만: 핵심 정보 1~2개를 묻는 짧은 질문 (한국어)
+  "role": string,                 // 이 질문에 가장 적합한 답변자 역할 (예: "여행 플래너")
+  "topic": string,                // 핵심 주제 요약 (한 문장)
+  "constraints": string,          // 사용자가 명시했거나 합리적으로 가정 가능한 제약조건. 없으면 "명시된 제약 없음"
+  "output_format": string,        // 답변에 가장 적합한 형식 (예: "번호 매긴 목록 3~5개, 각 항목 1~2문장")
+  "optimized_prompt": string      // 위 요소를 반영해 메인 모델에 보낼 최종 프롬프트 (한국어, 3~6문장)
+}
+
+주의: 사소하게 캐주얼한 질문(예: "심심한데 뭐하지")도 그 자체로는 ambiguous가 아닙니다.
+답변의 방향을 완전히 바꿀 만한 정보(예산, 인원, 위치, 시간 등)가 빠졌을 때만 ambiguous를 true로 하세요.`;
+
+  function normalize(text) {
+    return text.trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function renderBlueprint(spec, cached) {
+    blueprintZone.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'po-blueprint';
+
+    const fields = [
+      ['ROLE', spec.role],
+      ['TOPIC', spec.topic],
+      ['CONSTRAINTS', spec.constraints],
+      ['FORMAT', spec.output_format],
+      ['PROMPT', spec.optimized_prompt]
+    ];
+
+    fields.forEach(([tag, val], i) => {
+      const f = document.createElement('div');
+      f.className = 'po-field';
+      const isMono = tag === 'PROMPT';
+      f.innerHTML = `<div class="tag">${tag}</div><div class="val${isMono ? ' mono' : ''}">${escapeHtml(val || '')}</div>`;
+      wrap.appendChild(f);
+    });
+
+    const note = document.createElement('div');
+    note.className = 'po-diff-note';
+    note.innerHTML = `<span>변환: raw → spec</span><span>${cached ? '캐시에서 즉시 반환 (API 호출 없음)' : '1회 호출로 생성'}</span>`;
+    wrap.appendChild(note);
+
+    const actions = document.createElement('div');
+    actions.style.marginTop = '16px';
+    actions.innerHTML = `<button id="po-execute" class="po-btn primary">이 프롬프트로 실제 답변 받기</button>`;
+    wrap.appendChild(actions);
+
+    blueprintZone.appendChild(wrap);
+
+    $('#po-execute').addEventListener('click', () => executeOptimized(spec.optimized_prompt));
+  }
+
+  function escapeHtml(s) {
+    const div = document.createElement('div');
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  async function executeOptimized(optimizedPrompt) {
+    resultZone.innerHTML = '';
+    setStatus('최적화된 프롬프트로 최종 답변 생성 중...', true);
+    try {
+      const answer = await callClaude('사용자의 요청에 성실하고 구체적으로 답하세요.', optimizedPrompt);
+      logCall('최종 답변 생성', false);
+      const box = document.createElement('div');
+      box.className = 'po-result';
+      box.textContent = answer;
+      resultZone.appendChild(box);
+      setStatus('완료', false);
+    } catch (e) {
+      setStatus('오류: ' + e.message, false);
+    }
+  }
+
+  async function runAnalysis(rawText, followUpAnswer) {
+    const key = normalize(rawText) + (followUpAnswer ? '|' + normalize(followUpAnswer) : '');
+    if (cache.has(key)) {
+      logCall('의도 분석', true);
+      renderBlueprint(cache.get(key), true);
+      setStatus('캐시에서 반환됨 (동일 입력 재요청 방지)', false);
+      return;
+    }
+
+    setStatus('의도 분석 중...', true);
+    const userText = followUpAnswer
+      ? `원본 질문: "${rawText}"\n추가 답변: "${followUpAnswer}"`
+      : `질문: "${rawText}"`;
+
+    try {
+      const raw = await callClaude(ANALYZE_SYSTEM, userText);
+      logCall('의도 분석', false);
+      const spec = parseJsonLoose(raw);
+
+      if (spec.ambiguous && !followUpAnswer) {
+        setStatus('추가 정보가 필요합니다', false);
+        clarifyZone.innerHTML = `
+          <div class="po-clarify">
+            <p><strong>되묻기:</strong> ${escapeHtml(spec.clarifying_question)}</p>
+            <input id="po-followup" class="po-input" style="min-height:auto; padding:10px;" placeholder="답변 입력..." />
+            <div style="margin-top:10px;">
+              <button id="po-followup-btn" class="po-btn primary">답변 제출하고 재분석</button>
+            </div>
+          </div>`;
+        $('#po-followup-btn').addEventListener('click', () => {
+          const ans = $('#po-followup').value.trim();
+          if (!ans) return;
+          clarifyZone.innerHTML = '';
+          runAnalysis(rawText, ans);
+        });
+        return;
+      }
+
+      cache.set(key, spec);
+      clarifyZone.innerHTML = '';
+      renderBlueprint(spec, false);
+      setStatus('설계도 생성 완료', false);
+    } catch (e) {
+      setStatus('오류: ' + e.message, false);
+    }
+  }
+
+  runBtn.addEventListener('click', () => {
+    const text = input.value.trim();
+    if (!text) { setStatus('입력을 먼저 작성하세요', false); return; }
+    clarifyZone.innerHTML = '';
+    blueprintZone.innerHTML = '';
+    resultZone.innerHTML = '';
+    runAnalysis(text);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    input.value = '';
+    clarifyZone.innerHTML = '';
+    blueprintZone.innerHTML = '';
+    resultZone.innerHTML = '';
+    setStatus('', false);
+  });
+})();
+</script>
